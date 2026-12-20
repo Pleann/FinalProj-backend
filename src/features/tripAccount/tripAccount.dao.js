@@ -77,7 +77,7 @@ class TripAccountDao {
                 tm.attendance,
                 t.trip_id,
                 t.trip_name,
-                t.trip_start_date,
+                t.start_date,
                 t.trip_status
          FROM Account a
          JOIN TripMember tm ON tm.user_id = a.user_id

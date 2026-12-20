@@ -49,7 +49,7 @@ class TripFriendService {
         return request;
     }
 
-    async getAllFriends(userId) {
+    /*async getAllFriends(userId) {
         if (!userId) {
             throw new Error('User ID is required');
         }
@@ -61,9 +61,24 @@ class TripFriendService {
         }
 
         return friends;
+    }*/
+
+    async getAllFriends(userId) {
+        if (!userId) {
+            throw new Error('User ID is required');
+        }
+
+        return await this.tripFriendDao.findAllFriends(userId);
+    }
+    async getAllRequests(userId) {
+        if (!userId) {
+            throw new Error('User ID is required');
+        }
+
+        return await this.tripFriendDao.findAllRequests(userId);
     }
 
-    async getAllRequests(userId) {
+    /*async getAllRequests(userId) {
         if (!userId) {
             throw new Error('User ID is required');
         }
@@ -75,7 +90,7 @@ class TripFriendService {
         }
 
         return requests;
-    }
+    }*/
 
     async updateFriendStatus(friendId, status) {
         if (!friendId) {
@@ -171,8 +186,8 @@ class TripFriendService {
 
         const term = (query || '').trim();
 
-        if (term.length < 2) {
-            throw new Error('Search must be at least 2 characters');
+        if (term.length < 1) {
+            throw new Error('Search must be at least 1 characters');
         }
 
         const users = await this.tripFriendDao.findUsersByNameOrFirstName(

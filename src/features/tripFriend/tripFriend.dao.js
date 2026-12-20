@@ -63,9 +63,9 @@ class TripFriendDao {
             [userId]
         );
 
-        if (rows.length === 0) {
+        /*if (rows.length === 0) {
             throw new Error('Friend not found');
-        }
+        }*/
 
         return rows.map(row => ({
             friendId: row.friend_id,
@@ -87,9 +87,9 @@ class TripFriendDao {
             [userId]
         );
 
-        if (rows.length === 0) {
+        /*if (rows.length === 0) {
             throw new Error('Friend request not found');
-        }
+        }*/
 
         return rows.map(
             row => new FriendRequestEntity(row)
@@ -173,6 +173,7 @@ class TripFriendDao {
                 a.last_name,
                 a.username,
                 a.profile_picture_url,
+                a.reliability_score,
                 COUNT(DISTINCT other.trip_id) AS shared_trips
          FROM TripMember me
          JOIN TripMember other
@@ -190,7 +191,7 @@ class TripFriendDao {
                WHERE (r.sender_id = $1 AND r.receiver_id = other.user_id)
                   OR (r.sender_id = other.user_id AND r.receiver_id = $1)
            )
-         GROUP BY a.user_id, a.first_name, a.last_name, a.username, a.profile_picture_url
+         GROUP BY a.user_id, a.first_name, a.last_name, a.username, a.profile_picture_url, a.reliability_score
          ORDER BY shared_trips DESC, a.username ASC
          LIMIT $2`,
             [userId, limit]
@@ -203,14 +204,14 @@ class TripFriendDao {
         const escaped = term.replace(/[\\%_]/g, '\\$&');
 
         const { rows } = await pool.query(
-            `SELECT a.user_id, a.first_name, a.last_name, a.username, a.profile_picture_url
+            `SELECT a.user_id, a.first_name, a.last_name, a.username, a.profile_picture_url, a.reliability_score
              FROM Account a
              WHERE a.user_id <> $1
                AND (a.username ILIKE $2 OR a.first_name ILIKE $2)
              ORDER BY (LOWER(a.username) = LOWER($3)) DESC,
                       a.username ASC
                  LIMIT 20`,
-            [userId, `${escaped}%`, term]
+            [userId, `%${escaped}%`, term]
         );
 
         return rows.map(row => new RecommendedFriendEntity(row));
