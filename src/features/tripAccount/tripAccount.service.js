@@ -34,10 +34,10 @@ const RELIABILITY_POINTS = {
     Ghost: 0,
 };
 
-// (async () => {
-//     const hash = await bcrypt.hash('notSecurePassword6', 10);
-//     console.log(hash);
-// })();
+/*(async () => {
+     const hash = await bcrypt.hash('12345678', 10);
+     console.log(hash);
+     })();*/
 
 //add error catching!!
 class tripAccountService {

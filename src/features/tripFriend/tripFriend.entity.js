@@ -24,7 +24,8 @@ class RecommendedFriendEntity {
         this.lastName = row.last_name;
         this.username = row.username;
         this.profilePicture = row.profile_picture_url;
-        this.sharedTrips = parseInt(row.shared_trips, 10); // COUNT returns a string in pg
+        this.sharedTrips = parseInt(row.shared_trips, 10);
+        this.reliabilityScore = parseInt(row.reliability_score, 10) || 0; // COUNT returns a string in pg
     }
 }
 

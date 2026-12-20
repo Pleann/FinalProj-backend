@@ -175,7 +175,7 @@ class TripAccountController {
         try {
             const { userId } = req.params;
 
-            const history = await this.service.getScoreHistory(userId);
+            const history = await this.tripAccountService.getScoreHistory(userId);
 
             return res.status(200).json({
                 success: true,
